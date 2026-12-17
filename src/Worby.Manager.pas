@@ -7,7 +7,7 @@ uses
   System.IniFiles, System.SyncObjs;
 
 const
-  ITEM_COUNT = 8;
+  ITEM_COUNT = 10;
 
 type
   TWorbyItem = record
@@ -75,8 +75,10 @@ const
     'C:\OrbiApi\Plasfan\OrbiAPI.exe',
     'C:\WorbyEmissor\Plasfan\EmissorFila.exe',
     'C:\WorbyEmissor\FilhoCriador\EmissorFila.exe',
-    'C:\WorbyScannerRest\WorbyScannerRest.exe',
-    'C:\WorbyIntegradorML\Plasfan\WorbyMLIntegrador.exe');
+    'C:\WorbyScannerRest\Plasfan\WorbyScannerRest.exe',
+    'C:\WorbyScannerRest\FilhoCriador\WorbyScannerRest.exe',
+    'C:\WorbyIntegradorML\Plasfan\WorbyMLIntegrador.exe',
+    'C:\WorbyIntegradorML\FilhoCriador\WorbyMLIntegrador.exe');
 var
   Ini: TIniFile;
   I: Integer;
@@ -87,8 +89,10 @@ begin
   FItems[3].Name := 'OrbiAPI - Plasfan';
   FItems[4].Name := 'EmissorFila - Plasfan';
   FItems[5].Name := 'EmissorFila - Filho Criador';
-  FItems[6].Name := 'WorbyScannerRest';
-  FItems[7].Name := 'WorbyMLIntegrador';
+  FItems[6].Name := 'WorbyScannerRest - Filho Criador';
+  FItems[7].Name := 'WorbyScannerRest - Plasfan';
+  FItems[8].Name := 'WorbyMLIntegrador - Plasfan';
+  FItems[9].Name := 'WorbyMLIntegrador - Filho Criador';
   Ini := TIniFile.Create(FBaseDir + 'WorbyServices.ini');
   try
     for I := 0 to ITEM_COUNT - 1 do

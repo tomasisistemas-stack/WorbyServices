@@ -2,7 +2,7 @@ library WorbyServicesLib;
 
 uses
   System.SysUtils,
-  Worby.Manager in 'scr\Worby.Manager.pas';
+  Worby.Manager in 'Worby.Manager.pas';
 
 var Manager: TWorbyManager;
 

@@ -6,7 +6,7 @@ uses
   Winapi.Windows,
   Winapi.WinSvc,
   System.SysUtils,
-  Worby.DllApi in 'scr\Worby.DllApi.pas';
+  Worby.DllApi in 'Worby.DllApi.pas';
 
 const
   SERVICE_NAME = 'WorbyServices';

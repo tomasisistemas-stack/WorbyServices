@@ -1,12 +1,60 @@
-<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
- <PropertyGroup><ProjectGuid>{7CB55F0E-5A88-49BF-9EBD-E074DDC6935B}</ProjectGuid></PropertyGroup>
- <ItemGroup><Projects Include="WorbyServicesLib.dproj"><Dependencies/></Projects><Projects Include="WorbyService.dproj"><Dependencies>WorbyServicesLib.dproj</Dependencies></Projects><Projects Include="WorbyServicesUI.dproj"><Dependencies>WorbyServicesLib.dproj</Dependencies></Projects></ItemGroup>
- <ProjectExtensions><Borland.Personality>Default.Personality.12</Borland.Personality><Borland.ProjectType/><BorlandProject><Default.Personality/></BorlandProject></ProjectExtensions>
- <Target Name="WorbyServicesLib"><MSBuild Projects="WorbyServicesLib.dproj"/></Target>
- <Target Name="WorbyService"><MSBuild Projects="WorbyService.dproj"/></Target>
- <Target Name="WorbyServicesUI"><MSBuild Projects="WorbyServicesUI.dproj"/></Target>
- <Target Name="Build"><CallTarget Targets="WorbyServicesLib;WorbyService;WorbyServicesUI"/></Target>
- <Target Name="Clean"><MSBuild Projects="WorbyServicesLib.dproj;WorbyService.dproj;WorbyServicesUI.dproj" Targets="Clean"/></Target>
- <Target Name="Make"><MSBuild Projects="WorbyServicesLib.dproj;WorbyService.dproj;WorbyServicesUI.dproj" Targets="Make"/></Target>
- <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{7CB55F0E-5A88-49BF-9EBD-E074DDC6935B}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="src\WorbyService.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="src\WorbyServicesLib.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="src\WorbyServicesUI.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="WorbyService">
+        <MSBuild Projects="src\WorbyService.dproj"/>
+    </Target>
+    <Target Name="WorbyService:Clean">
+        <MSBuild Projects="src\WorbyService.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WorbyService:Make">
+        <MSBuild Projects="src\WorbyService.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="WorbyServicesLib">
+        <MSBuild Projects="src\WorbyServicesLib.dproj"/>
+    </Target>
+    <Target Name="WorbyServicesLib:Clean">
+        <MSBuild Projects="src\WorbyServicesLib.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WorbyServicesLib:Make">
+        <MSBuild Projects="src\WorbyServicesLib.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="WorbyServicesUI">
+        <MSBuild Projects="src\WorbyServicesUI.dproj"/>
+    </Target>
+    <Target Name="WorbyServicesUI:Clean">
+        <MSBuild Projects="src\WorbyServicesUI.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="WorbyServicesUI:Make">
+        <MSBuild Projects="src\WorbyServicesUI.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="WorbyService;WorbyServicesLib;WorbyServicesUI"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="WorbyService:Clean;WorbyServicesLib:Clean;WorbyServicesUI:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="WorbyService:Make;WorbyServicesLib:Make;WorbyServicesUI:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
